@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Prabha Studios | Wedding & Candid Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1b20;
+    --ink-soft: #46464b;
+    --dark: #1b1b1f;
+    --gold: #775a19;
+    --gold-light: #ffdea5;
+    --cream: #e6e2da;
+    --iris: #a5a6f6;
+    --paper: #f4f3fa;
+    --paper-2: #eeedf4;
+    --paper-3: #e9e7ee;
+    --white: #ffffff;
+    --grey: #9ca3af;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink-soft); background: var(--paper); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* Photo slots: real photo from assets/ if present, otherwise a tonal placeholder */
+  .photo { position: relative; overflow: hidden; background: linear-gradient(135deg, #3b3429, #6b5a3e 55%, #2a2620); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .eyebrow { font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+  .h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.2; letter-spacing: -0.4px; color: var(--ink); }
+  .h2 em { font-style: italic; color: var(--gold); }
+  .body-copy { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 40px; border-radius: 4px; font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #fff; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+  .btn-glass { background: rgba(255,255,255,.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .link-gold { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+  .link-gold svg { width: 13px; height: 10px; }
+
+  /* 1. HERO */
+  .hero { position: relative; min-height: 736px; display: flex; align-items: center; background: var(--dark); overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg .photo { position: absolute; inset: 0; background: linear-gradient(120deg, #2d2619, #6f5a3a 50%, #1f1a13); }
+  .hero-scrim-h { position: absolute; inset: 0; background: linear-gradient(to right, rgba(27,27,31,.95), rgba(27,27,31,.65) 50%, rgba(27,27,31,0)); }
+  .hero-scrim-v { position: absolute; inset: 0; background: linear-gradient(to top, #1b1b1f, rgba(27,27,31,.4) 50%, rgba(27,27,31,0)); }
+  .hero-content { position: relative; padding: 113px 80px 72px; width: 100%; }
+  .hero-inner { max-width: 672px; }
+  .over-title { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; color: var(--gold-light); }
+  .over-title .rule { width: 32px; height: 1px; background: var(--gold-light); }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 70px; letter-spacing: -1.4px; color: #fff; padding-bottom: 20px; }
+  .hero h1 em { display: block; font-style: italic; color: var(--gold-light); }
+  .hero p.sub { font-weight: 300; font-size: 18px; line-height: 29px; color: var(--cream); max-width: 576px; padding-bottom: 40px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 20px; padding-bottom: 72px; }
+  .scroll-ind { display: flex; align-items: center; gap: 6px; padding-top: 20px; opacity: .8; font-weight: 500; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--cream); }
+  .scroll-ind i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); }
+
+  /* 2. ABOUT */
+  .section { padding: 72px 80px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .about-copy { padding-left: 20px; }
+  .about-copy .h2 { margin: 6px 0 20px; }
+  .about-copy p { max-width: 520px; margin-bottom: 20px; }
+  .metrics { display: flex; gap: 12px; background: var(--paper-2); border-radius: 8px; padding: 20px; margin: 20px 0 40px; }
+  .metric { flex: 1; }
+  .metric strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--gold); line-height: 36px; }
+  .metric span { font-weight: 500; font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--ink-soft); }
+  .about-media { position: relative; height: 618px; }
+  .about-media .main { position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); background: #e8e2d6; }
+  .about-media .inset { position: absolute; right: 0; left: 41.67%; bottom: -24px; aspect-ratio: 1080/715; background: #fff; padding: 8px; border-radius: 4px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+  .about-media .inset .photo { width: 100%; height: 100%; border-radius: 2px; background: linear-gradient(135deg, #6c5a3c, #b29d74); }
+
+  /* 3. SERVICES */
+  .services { background: #faf8ff; }
+  .center { text-align: center; }
+  .services-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 72px; }
+  .services-head .h2 { margin: 6px 0 12px; }
+  .services-head p { max-width: 672px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .svc { background: var(--paper); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+  .svc .photo { aspect-ratio: 16/10; }
+  .svc .tag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 4px 8px; border-radius: 2px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: var(--gold); }
+  .svc .tag.dark { background: #000; }
+  .svc-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .svc-body h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 30px; color: var(--ink); margin-bottom: 6px; }
+  .svc-body p { font-size: 13px; line-height: 20px; color: var(--ink-soft); margin-bottom: 20px; flex: 1; }
+
+  /* 4. FRAMES */
+  .frames-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
+  .frames-head .h2 { margin-top: 6px; }
+  .frames-head p { max-width: 576px; margin-top: 12px; }
+  .frames-head .btn-outline { border: 1px solid var(--ink); color: var(--ink); padding: 10px 24px; border-radius: 4px; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; }
+  .frames-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .frame-card .frame-img { padding: 12px; background: var(--paper); border-radius: 4px; height: 277px; }
+  .frame-card .frame-img .photo { height: 100%; border-radius: 2px; }
+  .frame-card h4 { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--ink); margin: 16px 0 4px; }
+  .frame-card .kicker { font-weight: 500; font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .frame-card p { font-size: 13px; line-height: 20px; color: var(--ink-soft); }
+
+  /* 5. STORIES */
+  .stories { background: var(--paper); }
+  .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+  .filter-btn { padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: .6px; text-transform: uppercase; color: var(--ink-soft); border: 1px solid #d6d3e0; transition: all .2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .masonry { columns: 3; column-gap: 24px; }
+  .story { break-inside: avoid; position: relative; margin-bottom: 24px; border-radius: 8px; overflow: hidden; cursor: zoom-in; background: var(--dark); }
+  .story .photo { aspect-ratio: 4/5; }
+  .story.tall .photo { aspect-ratio: 3/4; }
+  .story .overlay { position: absolute; inset: auto 0 0 0; padding: 20px; background: linear-gradient(to top, rgba(27,27,31,.9), rgba(27,27,31,0)); color: #fff; }
+  .story .overlay small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+  .story .overlay h4 { font-family: var(--serif); font-weight: 400; font-size: 20px; }
+  .story .overlay p { font-size: 13px; color: var(--cream); }
+  .story.hidden { display: none; }
+  .stories-foot { display: flex; justify-content: center; margin-top: 40px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(15,15,18,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox .photo { width: min(90vw, 720px); aspect-ratio: 4/5; }
+  .lightbox .close { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 32px; }
+
+  /* 6. BOOKING CTA BANNER */
+  .cta-banner { position: relative; height: 446px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #2a2318; }
+  .cta-banner .photo { position: absolute; inset: 0; background: linear-gradient(120deg, #2a2318, #7a6240 55%, #1e1912); }
+  .cta-banner::after { content: ""; position: absolute; inset: 0; background: rgba(27,27,31,.55); }
+  .cta-inner { position: relative; z-index: 2; max-width: 896px; padding: 0 24px; }
+  .cta-inner .eyebrow { color: var(--gold-light); }
+  .cta-inner h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.2; color: #fff; margin: 6px 0 16px; }
+  .cta-inner h2 em { color: var(--gold-light); font-style: italic; }
+  .cta-inner p { color: var(--cream); font-size: 16px; max-width: 672px; margin: 0 auto 36px; }
+
+  /* 7. BOOK NOW */
+  .book { background: var(--paper); }
+  .book-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; max-width: 1120px; margin: 0 auto; }
+  .book-left .h2 { margin: 6px 0 12px; }
+  .book-left > p { max-width: 520px; margin-bottom: 28px; }
+  .highlight { display: flex; gap: 12px; align-items: center; background: var(--paper-2); padding: 12px; border-radius: 4px; margin-bottom: 12px; }
+  .highlight .ic { flex: 0 0 40px; height: 40px; background: var(--gold-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .highlight .ic svg { width: 18px; height: 18px; color: var(--gold); }
+  .highlight h5 { font-family: var(--serif); font-weight: 400; font-size: 16px; color: var(--ink); }
+  .highlight p { font-size: 13px; line-height: 20px; color: var(--ink-soft); }
+  .quote { background: var(--paper-3); border-radius: 8px; padding: 20px 20px 24px; margin-top: 32px; }
+  .quote p { font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 24px; color: var(--ink); margin-bottom: 14px; }
+  .quote small { font-weight: 600; font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--gold); }
+
+  .form-card { position: relative; background: #fff; border-radius: 8px; padding: 40px; }
+  .form-card::before { content: ""; position: absolute; inset: 0.4px -1px -0.4px -0.3px; border-radius: 8px; background: var(--iris); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); z-index: 0; }
+  .form-card > * { position: relative; z-index: 1; }
+  form { display: flex; flex-direction: column; gap: 20px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-weight: 500; font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--ink-soft); }
+  .field input { background: var(--paper); border: 1px solid transparent; border-radius: 2px; padding: 11px 12px 12px; font-family: var(--sans); font-size: 16px; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .field input::placeholder { color: var(--grey); }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(119,90,25,.12); }
+  .submit { position: relative; margin-top: 4px; background: #000; color: #fff; border-radius: 4px; padding: 14px; font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .submit::before { content: ""; position: absolute; inset: 0.4px -1px -0.4px -0.3px; border-radius: 4px; background: var(--iris); box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); z-index: -1; }
+  .submit:disabled { opacity: .6; cursor: wait; }
+  .submit svg { width: 14px; height: 12px; }
+  .form-note { display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 500; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--ink-soft); opacity: .8; }
+  .form-note svg { width: 11px; height: 14px; }
+  .form-msg { display: none; text-align: center; padding: 14px; border-radius: 4px; font-size: 14px; }
+  .form-msg.show { display: block; }
+  .form-msg.ok { background: #e7f5ea; color: #1e5a2e; }
+  .form-msg.err { background: #fbeaea; color: #8a1f1f; }
+
+  /* 8. CONTACT */
+  .contact-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 72px; }
+  .contact-head .h2 { margin: 6px 0 12px; }
+  .contact-head p { max-width: 576px; }
+  .contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; max-width: 1120px; margin: 0 auto; }
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .card { display: flex; gap: 20px; background: var(--paper); border-radius: 8px; padding: 20px; }
+  .card .ic { flex: 0 0 40px; height: 40px; background: var(--gold-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .card .ic svg { width: 16px; height: 16px; color: var(--gold); }
+  .card .lbl { font-weight: 500; font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .card .val { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 30px; }
+  .card .sm { font-size: 14px; color: var(--ink-soft); }
+  .card .links { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-light); background: #fff; padding: 6px 12px; border-radius: 2px; }
+  .chip:hover { background: var(--gold-light); }
+  .map { position: relative; border-radius: 8px; overflow: hidden; min-height: 390px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1); background: #d9d4c7; }
+  .map .photo { position: absolute; inset: 0; background: linear-gradient(135deg, #c9c1ad, #9c9176); }
+  .map-overlay { position: absolute; top: 20px; left: 20px; right: 20px; max-width: 300px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 14px; border-radius: 4px; box-shadow: 0 10px 25px rgba(0,0,0,.1); }
+  .map-overlay .lbl { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .map-overlay .lbl svg { width: 17px; height: 15px; }
+  .map-overlay p { font-size: 13px; color: var(--ink-soft); }
+  .map-cta { position: absolute; right: 20px; bottom: 20px; }
+  .map-cta .btn-gold { padding: 10px 20px; font-size: 11px; }
+
+  .field select, .field textarea { background: var(--paper); border: 1px solid transparent; border-radius: 2px; padding: 11px 12px 12px; font-family: var(--sans); font-size: 16px; color: var(--ink); outline: none; width: 100%; transition: border-color .2s, box-shadow .2s; }
+  .field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; cursor: pointer; }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .field select:focus, .field textarea:focus, .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(119,90,25,.12); }
+  .field input[type="date"] { color: var(--ink); }
+  .field textarea::placeholder { color: var(--grey); }
+
+  /* NAVIGATION */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 80px; background: transparent; transition: background .4s ease, box-shadow .4s ease, height .4s ease; }
+  .nav.scrolled { background: rgba(250,247,241,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(119,90,25,.14), 0 8px 24px -12px rgba(0,0,0,.18); }
+
+  .brand { display: flex; align-items: center; flex-shrink: 0; }
+  .brand-logo { height: 58px; width: auto; border-radius: 6px; display: block; transition: transform .4s ease, box-shadow .4s ease; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); }
+  .nav.scrolled .brand-logo { height: 50px; box-shadow: 0 6px 18px -10px rgba(0,0,0,.35); }
+  .brand:hover .brand-logo { transform: translateY(-1px); }
+
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a { position: relative; padding: 8px 0; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cream); transition: color .3s; white-space: nowrap; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 2px; width: 0; height: 1px; background: var(--gold-light); transition: width .3s ease, background .4s; }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+  .nav-links a.active { color: #fff; }
+  .nav.scrolled .nav-links a { color: var(--ink-soft); }
+  .nav.scrolled .nav-links a:hover, .nav.scrolled .nav-links a.active { color: var(--ink); }
+  .nav.scrolled .nav-links a::after { background: var(--gold); }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  .nav-book { padding: 11px 26px; font-size: 11px; letter-spacing: 1.4px; box-shadow: 0 6px 16px -6px rgba(119,90,25,.6); }
+  .nav-book:hover { background: #8a6a22; }
+
+  .nav-toggle { display: none; width: 40px; height: 40px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; color: var(--cream); }
+  .nav-toggle span { display: block; width: 22px; height: 1.5px; background: currentColor; transition: transform .3s, opacity .3s; }
+  .nav.scrolled .nav-toggle { color: var(--ink); }
+  .nav.open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Hero content must sit below the fixed bar */
+  .hero { padding-top: 0; }
+
+  @media (max-width: 1180px) {
+    .nav { padding: 0 40px; gap: 20px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 11px; letter-spacing: 1px; }
+  }
+  @media (max-width: 960px) {
+    .nav-links { position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 24px; background: var(--paper); box-shadow: 0 16px 30px -18px rgba(0,0,0,.25); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .3s, transform .3s, visibility .3s; }
+    .nav.open .nav-links { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-links a { color: var(--ink) !important; padding: 16px 0; border-bottom: 1px solid #e4e1ec; font-size: 13px; }
+    .nav-links a::after { display: none; }
+    .nav-links a.active { color: var(--gold) !important; }
+    .nav.open { background: var(--paper); }
+    .nav-toggle { display: flex; }
+    .nav-book { display: none; }
+    .nav { padding: 0 24px; }
+    .hero-content { padding-top: 110px; }
+  }
+  @media (max-width: 480px) {
+    .brand-logo { height: 46px; }
+    .nav.scrolled .brand-logo { height: 42px; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .section, .hero-content { padding-left: 40px; padding-right: 40px; }
+    .frames-grid { grid-template-columns: repeat(2, 1fr); }
+    .masonry { columns: 2; }
+  }
+  @media (max-width: 860px) {
+    .section { padding: 56px 24px; }
+    .hero-content { padding: 110px 24px 56px; }
+    .hero h1 { font-size: 40px; line-height: 50px; letter-spacing: -0.8px; }
+    .hero p.sub { font-size: 16px; line-height: 26px; }
+    .h2, .cta-inner h2 { font-size: 32px; }
+    .about, .book-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-copy { padding-left: 0; }
+    .about-media { height: 440px; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .frames-head { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .svc-grid, .frames-grid, .masonry { grid-template-columns: 1fr; columns: 1; }
+    .row-2 { grid-template-columns: 1fr; }
+    .form-card { padding: 24px; }
+    .metrics { flex-wrap: wrap; }
+    .metric { flex: 1 1 40%; }
+    .cta-banner { height: auto; padding: 72px 0; }
+    .map { min-height: 340px; }
+    .btn { padding: 12px 24px; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .cta-row .btn { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav" id="siteNav">
+  <a href="#top" class="brand" aria-label="New Prabha Studio Videos, back to top">
+    <img class="brand-logo" src="assets/logo.jpeg" alt="New Prabha Studio Videos logo" onerror="this.style.display='none'">
+  </a>
+
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#frames">Photo Frames</a>
+    <a href="#stories">Photo Stories</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-right">
+    <a href="#book" class="btn btn-gold nav-book">Book Now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="photo"><img src="assets/hero.jpg" alt="South Indian bride and groom in traditional attire" onerror="this.remove()"></div>
+  </div>
+  <div class="hero-scrim-h"></div>
+  <div class="hero-scrim-v"></div>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="over-title"><span class="rule"></span><span class="eyebrow" style="color:var(--gold-light)">Professional Photography &amp; Cinematic Stories</span></div>
+      <h1>Every Picture Has a Story.<em>Let Us Capture Yours.</em></h1>
+      <p class="sub">From sacred beginnings and intimate rituals to grand destination celebrations, we craft evocative heirlooms and cinematic monographs that honor generational love.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#book">Book Your Session</a>
+        <a class="btn btn-glass" href="#services">Explore Our Work
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="scroll-ind"><i></i>Scroll to explore atelier</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-copy">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="h2">Behind Every Beautiful<br><em>Moment, There's a Story.</em></h2>
+      <p class="body-copy">At New Prabha Studios, based in the heart of Pattukkottai, we believe weddings are not just sequences of rituals—they are living tapestries of family heritage, subtle stolen glances, sacred vows, and unspoken tears of joy.</p>
+      <p class="body-copy">With over a decade of dedication to visual excellence, our atelier pairs documentary intuition with high-fashion lighting sensibilities. We honor the sanctity of South Indian ceremonies while infusing destination aesthetics that stand untouched by fleeting trends.</p>
+      <div class="metrics">
+        <div class="metric"><strong>12+</strong><span>Years of memories</span></div>
+        <div class="metric"><strong>850+</strong><span>Weddings chronicled</span></div>
+        <div class="metric"><strong>100%</strong><span>Candid emotion</span></div>
+      </div>
+      <a class="link-gold" href="#services">Discover our services
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="about-media">
+      <div class="main photo"><img src="assets/about-main.jpg" alt="Candid documentary moment" onerror="this.remove()"></div>
+      <div class="inset"><div class="photo"><img src="assets/about-inset.jpg" alt="Joyful childhood portrait by New Prabha Studios - sisters on vintage Yamaha motorcycle" onerror="this.remove()"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PHOTOGRAPHY SERVICES -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="services-head center">
+      <div class="eyebrow">Our Photography Services</div>
+      <h2 class="h2">Curated Experiences for <em>Life's Milestones</em></h2>
+      <p class="body-copy">Every occasion deserves to be remembered with cinematic poise. Explore our signature atelier offerings crafted to elevate genuine emotions and timeless family heirlooms.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="photo" style="position:relative"><span class="tag">Signature Featured</span><img src="assets/svc-wedding.jpg" alt="Wedding Photography" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Wedding Photography</h3><p>Complete sacred ceremonial coverage from Muhurtham to grand receptions, honoring ritual depth with timeless, regal lighting.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-adventure.jpg" alt="Adventure & Escapes" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Adventure &amp; Escapes</h3><p>Breathtaking couple sessions set amidst misty Western Ghats, secluded coastlines, and ancient architectural heritage.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><span class="tag dark">Popular</span><img src="assets/svc-prewedding.jpg" alt="Pre-Wedding Shoots" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Pre-Wedding Shoots</h3><p>Poetic, relaxed storytelling sessions capturing intimate chemistry, laughter, and personal style prior to wedding festivities.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-engagement.jpg" alt="Engagement Stories" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Engagement Stories</h3><p>Preserving the milestone spark, formal blessings, and joy of two families uniting in celebration.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-candid.jpg" alt="Candid & Documentary" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Candid &amp; Documentary</h3><p>Unobtrusive, heartfelt documentation focusing on unscripted laughter, authentic tears, and stolen glances between loved ones.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-maternity.jpg" alt="Maternity & Motherhood" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Maternity &amp; Motherhood</h3><p>Ethereal, sculptural portrait sessions celebrating the strength, grace, and tenderness of new beginnings.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-baby.jpg" alt="Baby & Milestone Celebrations" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Baby &amp; Milestone Celebrations</h3><p>Artisanal newborn monographs, first birthdays, and childhood milestones captured with safety, patience, and warmth.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-corporate.jpg" alt="Corporate & Grand Galas" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Corporate &amp; Grand Galas</h3><p>Polished conference coverage, executive portraits, and prestige company milestones documented with refined clarity.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="svc">
+        <div class="photo" style="position:relative"><img src="assets/svc-photostation.jpg" alt="Interactive Photo Station" onerror="this.remove()"></div>
+        <div class="svc-body"><h3>Interactive Photo Station</h3><p>A bespoke live portrait studio experience for reception guests featuring studio flash, custom styling, and archival takeaway prints.</p><a class="link-gold" href="#book">Explore Experience <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PHOTO FRAMES -->
+<section class="section" id="frames">
+  <div class="wrap">
+    <div class="frames-head">
+      <div>
+        <div class="eyebrow">Artisan Handcrafted Framing</div>
+        <h2 class="h2">Frames Made to <em>Be Treasured</em></h2>
+        <p class="body-copy">Every frame is finished by hand to hold your memories for generations.</p>
+      </div>
+      <a class="btn-outline" href="#book">Explore the Collection</a>
+    </div>
+    <div class="frames-grid">
+      <article class="frame-card">
+        <div class="frame-img"><div class="photo"><img src="assets/frame-classic.jpg" alt="Classic Teakwood frame" onerror="this.remove()"></div></div>
+        <h4>Classic Teakwood</h4>
+        <div class="kicker">Heirloom Timber</div>
+        <p>Hand-rubbed natural teakwood profiles with antique gold leaf fillets, tailored for regal wedding monographs.</p>
+      </article>
+      <article class="frame-card">
+        <div class="frame-img"><div class="photo"><img src="assets/frame-modern.jpg" alt="Modern Minimalist frame" onerror="this.remove()"></div></div>
+        <h4>Modern Minimalist</h4>
+        <div class="kicker">Gallery Profile</div>
+        <p>Slim anodized matte black aluminum and brushed brass profiles designed for sleek, contemporary interiors.</p>
+      </article>
+      <article class="frame-card">
+        <div class="frame-img"><div class="photo"><img src="assets/frame-museum.jpg" alt="Museum Archival frame" onerror="this.remove()"></div></div>
+        <h4>Museum Archival</h4>
+        <div class="kicker">99% UV Resistant</div>
+        <p>Featuring museum-grade anti-reflective glass, acid-free rag cotton mats, and archival pigments that resist fading for 100+ years.</p>
+      </article>
+      <article class="frame-card">
+        <div class="frame-img"><div class="photo"><img src="assets/frame-bespoke.jpg" alt="Bespoke Custom frame" onerror="this.remove()"></div></div>
+        <h4>Bespoke Custom</h4>
+        <div class="kicker">Monogrammed Heirloom</div>
+        <p>Custom aperture multi-print layouts featuring laser-etched couple initials, auspicious dates, and ceremonial crests.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PHOTO STORIES -->
+<section class="section stories" id="stories">
+  <div class="wrap">
+    <div class="services-head center" style="margin-bottom:40px">
+      <div class="eyebrow">Photo Stories</div>
+      <h2 class="h2">Stories From <em>Our Lens</em></h2>
+      <p class="body-copy">A glimpse into the moments we have been privileged to hold.</p>
+    </div>
+    <div class="filters" role="tablist">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="wedding">Weddings</button>
+      <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+      <button class="filter-btn" data-filter="candid">Candid</button>
+      <button class="filter-btn" data-filter="maternity">Maternity</button>
+    </div>
+    <div class="masonry" id="masonry">
+      <figure class="story tall" data-cat="wedding" data-full="assets/story-1.jpg">
+        <div class="photo"><img src="assets/story-1.jpg" alt="Arun &amp; Divya Wedding" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Pattukkottai Mandapam</small><h4>Arun &amp; Divya</h4><p>Sacred vows amidst marigold canopies and temple</p></figcaption>
+      </figure>
+      <figure class="story" data-cat="prewedding" data-full="assets/story-2.jpg">
+        <div class="photo"><img src="assets/story-2.jpg" alt="Pre-wedding sunset" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Kallanai Riverbank</small><h4>Karthik &amp; Sneha</h4><p>Golden hour serenity and quiet promises by the…</p></figcaption>
+      </figure>
+      <figure class="story" data-cat="candid" data-full="assets/story-3.jpg">
+        <div class="photo"><img src="assets/story-3.jpg" alt="Haldi festivities" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Haldi Festivities</small><h4>Meera's Haldi Radiance</h4><p>Unfiltered joy, turmeric showers, and sisterhood…</p></figcaption>
+      </figure>
+      <figure class="story tall" data-cat="wedding" data-full="assets/story-4.jpg">
+        <div class="photo"><img src="assets/story-4.jpg" alt="Royal grandeur wedding" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Royal Grandeur, Chennai</small><h4>Siddharth &amp; Revathi</h4><p>An opulent ballroom celebration honoring timeless…</p></figcaption>
+      </figure>
+      <figure class="story" data-cat="maternity" data-full="assets/story-5.jpg">
+        <div class="photo"><img src="assets/story-5.jpg" alt="Maternity studio portrait" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Atelier Maternity Studio</small><h4>Pooja's Serenade</h4><p>Sculptural silhouettes of quiet motherhood…</p></figcaption>
+      </figure>
+      <figure class="story" data-cat="wedding" data-full="assets/story-6.jpg">
+        <div class="photo"><img src="assets/story-6.jpg" alt="Pre-wedding heritage" onerror="this.remove()"></div>
+        <figcaption class="overlay"><small>Kumbakonam Heritage</small><h4>Vikram &amp; Ananya</h4><p>Echoes of ancient architecture celebrating modern…</p></figcaption>
+      </figure>
+    </div>
+    <div class="stories-foot">
+      <a class="link-gold" href="#services">View full portfolio
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <div class="photo"><img id="lbImg" src="" alt="" onerror="this.remove()"></div>
+</div>
+
+<!-- 6. BOOKING CTA BANNER -->
+<section class="cta-banner">
+  <div class="photo"><img src="assets/cta-backdrop.jpg" alt="New Prabha Studios wedding backdrop" onerror="this.remove()"></div>
+  <div class="cta-inner">
+    <div class="eyebrow">Your Story Starts Here</div>
+    <h2>Let's Make Your Story <em>Timeless</em></h2>
+    <p>Share your date and vision with us. Our lead artist will personally reply within a day to plan your coverage.</p>
+    <a class="btn btn-gold" href="#book">Reserve Your Date
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- 7. BOOK NOW -->
+<section class="section book" id="book">
+  <div class="book-grid">
+    <div class="book-left">
+      <div class="eyebrow">Inquiries &amp; Dates</div>
+      <h2 class="h2">Let's Capture Your<br>Special Moments.</h2>
+      <p class="body-copy">Whether you are planning an intimate thali tying in Pattukkottai, a lavish destination celebration across South India, or seeking our artisanal handcrafted photo frames, we are eager to hear your story.</p>
+
+      <div class="highlight">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+        <div><h5>Guaranteed Lead Artist</h5><p>Lead principal cinematographers document every confirmed booking.</p></div>
+      </div>
+      <div class="highlight">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div>
+        <div><h5>Custom Monograph Album</h5><p>Archival Italian leatherette bound flush-mount wedding albums.</p></div>
+      </div>
+
+      <div class="quote">
+        <p>“We do not merely take photographs—we curate memories that future generations will cherish with proud hearts.”</p>
+        <small>— The New Prabha Studios Atelier</small>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="bookingForm" novalidate>
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Bride &amp; Groom / Full Name *</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Arun &amp; Divya" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp (+91) *</label>
+            <input id="phone" name="phone" type="tel" placeholder="99420 35850" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="yourname@gmail.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="eventDate">Event Date *</label>
+            <input id="eventDate" name="eventDate" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">Primary Service Required *</label>
+          <select id="service" name="service" required>
+            <option value="">Select Service Experience</option>
+            <option>Wedding Photography</option>
+            <option>Adventure &amp; Escapes</option>
+            <option>Pre-Wedding Shoots</option>
+            <option>Engagement Stories</option>
+            <option>Candid &amp; Documentary</option>
+            <option>Maternity &amp; Motherhood</option>
+            <option>Baby &amp; Milestone Celebrations</option>
+            <option>Corporate &amp; Grand Galas</option>
+            <option>Interactive Photo Station</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Additional Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Mention city, venue details, rituals planned, or custom framing dimensions..."></textarea>
+        </div>
+
+        <button class="submit" type="submit" id="submitBtn"><span id="submitLabel">Book Now</span>
+          <svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l12 5-12 5 2-5z"/></svg>
+        </button>
+
+        <div class="form-msg" id="formMsg" role="status"></div>
+
+        <div class="form-note">
+          <svg viewBox="0 0 11 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="6" width="9" height="7" rx="1"/><path d="M3 6V4a2.5 2.5 0 0 1 5 0v2"/></svg>
+          Confidential • Studio direct communication • Prompt response
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT & LOCATION -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-head center">
+      <div class="eyebrow">Contact &amp; Location</div>
+      <h2 class="h2">Visit Our <em>Atelier</em></h2>
+      <p class="body-copy">We would love to meet you over a cup of filter coffee and hear your story.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cards">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div>
+            <div class="lbl">Phone &amp; WhatsApp Direct</div>
+            <div class="val"><a href="tel:+919942035850">9942035850</a></div>
+            <div class="links">
+              <a class="chip" href="tel:+919942035850">Call</a>
+              <a class="chip" href="https://wa.me/919942035850" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div>
+            <div class="lbl">Studio Address</div>
+            <div class="sm">Pattukkottai, Thanjavur District, Tamil Nadu, India</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div>
+            <div class="lbl">Digital Correspondence</div>
+            <div class="val" style="font-size:18px"><a href="mailto:cvnnadi157@gmail.com">cvnnadi157@gmail.com</a></div>
+            <div class="links">
+              <a class="chip" href="https://instagram.com/new_prabhastudios" target="_blank" rel="noopener">Instagram: @new_prabhastudios</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <div class="photo"></div>
+        <div class="map-overlay">
+          <div class="lbl">
+            <svg viewBox="0 0 17 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3l4-1.5 5 2 4-1.5v10l-4 1.5-5-2-4 1.5z"/></svg>
+            Studio Map &amp; Directions
+          </div>
+          <p>Pattukkottai, Tamil Nadu. Tap below for turn-by-turn directions.</p>
+        </div>
+        <div class="map-cta">
+          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=New+Prabha+Studios+Pattukkottai" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ---------- Gallery filter ---------- */
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const stories = document.querySelectorAll('.story');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      stories.forEach(s => {
+        s.classList.toggle('hidden', f !== 'all' && s.dataset.cat !== f);
+      });
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  stories.forEach(s => {
+    s.addEventListener('click', () => {
+      lbImg.src = s.dataset.full;
+      lbImg.alt = s.querySelector('h4').textContent;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    });
+  });
+  function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  /* ---------- Booking form -> Google Sheets (Apps Script) ---------- */
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwC-4UhfxiXocLBMkdC70EDlRpMbw-BfwHqwBLzKnCBebHWxRHH_bbZ99D67rzIMXBa/exec";
+
+  const form = document.getElementById('bookingForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const msg = document.getElementById('formMsg');
+
+  function showSuccess() {
+    msg.className = 'form-msg show ok';
+    msg.textContent = 'Thank you! Your booking inquiry has been received. We will reach out shortly.';
+    form.reset();
+    submitBtn.disabled = false;
+    document.getElementById("submitLabel").textContent = "Book Now";
+  }
+
+  function showError() {
+    msg.className = 'form-msg show err';
+    msg.textContent = 'Something went wrong. Please try again, or WhatsApp us on 9942035850.';
+    submitBtn.disabled = false;
+    document.getElementById("submitLabel").textContent = "Book Now";
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const eventDate = form.eventDate.value;
+    const service = form.service.value;
+    const message = form.message.value.trim();
+
+    if (!name || !email || !phone || !eventDate || !service) {
+      msg.className = 'form-msg show err';
+      msg.textContent = 'Please fill in all required fields (name, email, phone, event date, and service).';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    document.getElementById('submitLabel').textContent = 'Sending…';
+    msg.className = 'form-msg';
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({
+      name: name,
+      email: email,
+      phone: phone,
+      eventDate: eventDate,
+      service: service,
+      message: message
+    });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  /* ---------- Navigation: transparent -> solid on scroll, active link, mobile menu ---------- */
+  const siteNav = document.getElementById('siteNav');
+  const navToggle = document.getElementById('navToggle');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const sectionIds = ['top', 'about', 'services', 'frames', 'stories', 'contact'];
+
+  function updateNav() {
+    siteNav.classList.toggle('scrolled', window.scrollY > 40);
+    let current = 'top';
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 140) current = id;
+    });
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  navToggle.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navAnchors.forEach(a => a.addEventListener('click', () => {
+    siteNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+  }));
+</script>
+
+</body>
+</html>
